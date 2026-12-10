@@ -24,6 +24,7 @@ import com.hypixel.hytale.server.core.permissions.PermissionsModule;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.SoundUtil;
 import com.hypixel.hytale.server.core.universe.world.World;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.util.Arrays;
@@ -59,6 +60,7 @@ public class AdminPortalInteraction extends SimpleBlockInteraction {
       @NonNullDecl InteractionType interactionType,
       @NonNullDecl InteractionContext interactionContext,
       @NullableDecl ItemStack itemStack,
+      @NonNullDecl ChunkGrid chunkGrid,
       @NonNullDecl Vector3i pos,
       @NonNullDecl CooldownHandler cooldownHandler) {
     final var actorRef = interactionContext.getEntity();
@@ -80,9 +82,8 @@ public class AdminPortalInteraction extends SimpleBlockInteraction {
     }
 
     // Get the chunk section containing this block
-    final var chunkStore = world.getChunkStore().getStore();
-    Ref<ChunkStore> sectionRef =
-        world.getChunkStore().getChunkSectionReferenceAtBlock(pos.x, pos.y, pos.z);
+    final var chunkStore = chunkGrid.getStore();
+    Ref<ChunkStore> sectionRef = chunkGrid.getChunkSectionReferenceAtBlock(pos.x, pos.y, pos.z);
     if (sectionRef == null || !sectionRef.isValid()) {
       return;
     }
@@ -207,6 +208,7 @@ public class AdminPortalInteraction extends SimpleBlockInteraction {
       @NonNullDecl InteractionContext interactionContext,
       @NullableDecl ItemStack itemStack,
       @NonNullDecl World world,
+      @NonNullDecl ChunkGrid chunkGrid,
       @NonNullDecl Vector3i vector3i) {}
 
   private void handleCommandAction(
